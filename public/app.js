@@ -108,7 +108,7 @@
     init() {}, update() {}, secure: () => false, supported: () => false, join: async () => { throw new Error('unsupported'); }, leave() {}, toggleMute() {} };
 
   // ---------- 狀態 ----------
-  const socket = io({ transports: ['websocket', 'polling'] });
+  const socket = io({ transports: ['websocket', 'polling'], tryAllTransports: true });
   let S = null; // 伺服器送來的狀態
   let clockOffset = 0;
   let sel = null; // 目前選取的玩家
